@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target screen (public sources) for Tether M&amp;A</title>
+<meta name="description" content="A ranked, filterable screen of 15 hypothetical acquisition or minority-stake targets across Tether's Power, Data, Education and Finance units, scored on fit, size and risk from public news and funding data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#ffffff; --ink:#16151a; --ink-2:#55535c; --rule:#dcdae0; --soft:#f4f3f6; --grid:#ecebef;
+  --pw:#b45309; --da:#2f5d8a; --ed:#6d3f8f; --fi:#1f6f5c; --warn:#b3321d;
+  --sans:"Instrument Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+main{max-width:68rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1{font-size:1.85rem;font-weight:600;line-height:1.2;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:1.1rem;font-weight:600;margin:2.3rem 0 .3rem;padding-top:1rem;border-top:1.5px solid var(--ink)}
+h3{font-size:.92rem;font-weight:600;margin:0}
+p{margin:.6rem 0 0;max-width:48rem}
+.meta{color:var(--ink-2);font-size:.9rem;margin-top:.4rem}
+.lbl{display:inline-block;margin-top:.9rem;font-family:var(--mono);font-size:.74rem;border:1.5px solid var(--warn);color:var(--warn);border-radius:3px;padding:.15rem .45rem}
+.problem{font-size:1.05rem;margin-top:1rem}
+.cap{font-size:.84rem;color:var(--ink-2)}
+a{color:var(--ink);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--da);outline-offset:2px}
+
+/* existing deals */
+.deals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-top:.8rem}
+.dcol{border-top:3px solid var(--u);padding-top:.45rem}
+.dcol h3{color:var(--u);font-size:.86rem}
+.dcol ul{list-style:none;margin:.3rem 0 0;padding:0;font-size:.8rem}
+.dcol li{padding:.25rem 0;border-bottom:1px solid var(--soft);line-height:1.35}
+.dcol li b{font-weight:600}
+.dcol li span{color:var(--ink-2)}
+.dcol .gap{color:var(--ink-2);font-style:italic}
+
+/* controls */
+.ctrl{display:grid;grid-template-columns:auto 1fr;gap:.8rem 1.4rem;align-items:center;margin-top:1.3rem;padding:.85rem 1rem;background:var(--soft);border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{border:1.5px solid var(--rule);background:var(--paper);border-radius:999px;padding:.22rem .75rem;font-size:.84rem}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.w{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.84rem}
+.w label{display:flex;align-items:center;gap:.45rem}
+.w input{width:7.5rem}
+.w output{font-family:var(--mono);font-size:.78rem;min-width:2.4rem}
+.ctrl .k{font-size:.78rem;font-weight:600;color:var(--ink-2)}
+
+/* matrix */
+.mx{margin-top:1rem}
+.mx svg{display:block;width:100%;height:auto}
+.mx text{font-family:var(--sans);font-size:11px;fill:var(--ink-2)}
+.mx .lab{fill:var(--ink);font-size:10.5px}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:var(--ink-2);margin-top:.2rem}
+.sw{display:inline-block;width:.75rem;height:.75rem;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
+.takeaway{margin-top:1rem;padding:.9rem 1.1rem;background:var(--soft);border-left:3px solid var(--ink);max-width:none}
+
+/* ranked list */
+.list{margin-top:1rem;border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:2.2rem minmax(0,1.5fr) minmax(0,2.6fr) 11rem;gap:.9rem;padding:.75rem 0;border-bottom:1px solid var(--rule);align-items:start}
+.rk{font-family:var(--mono);font-size:1.05rem;font-weight:500}
+.nm b{font-weight:600;font-size:.98rem;display:block;line-height:1.25}
+.nm .tk{font-family:var(--mono);font-size:.72rem;color:var(--ink-2)}
+.nm .unit{display:inline-block;font-size:.7rem;font-weight:600;color:var(--u);border:1px solid var(--u);border-radius:3px;padding:0 .35rem;margin-top:.25rem}
+.th{font-size:.9rem}
+.th .sz{display:block;font-size:.78rem;color:var(--ink-2);margin-top:.2rem}
+.th .rs{display:block;font-size:.78rem;color:var(--warn);margin-top:.15rem}
+.th .src{display:block;font-size:.74rem;color:var(--ink-2);margin-top:.2rem}
+.th .src a{color:var(--ink-2)}
+.sc{font-size:.76rem}
+.sc .tot{font-family:var(--mono);font-size:1.1rem;font-weight:500;display:block;margin-bottom:.2rem}
+.bar{display:grid;grid-template-columns:2.4rem 1fr 1.1rem;gap:.35rem;align-items:center;margin-top:.12rem}
+.bar .t{height:.45rem;background:var(--soft);border-radius:2px;position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--ink)}
+.bar.risk .t i{background:var(--warn)}
+.bar .n{font-family:var(--mono);text-align:right}
+
+table.rub{border-collapse:collapse;width:100%;font-size:.84rem;margin-top:.4rem}
+.rub th,.rub td{padding:.4rem .7rem .4rem 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.rub th{font-weight:600;font-size:.78rem;border-bottom:1px solid var(--ink)}
+details.more{border-top:1px solid var(--rule);max-width:56rem}
+details.more:last-of-type{border-bottom:1px solid var(--rule)}
+details.more summary{cursor:pointer;font-weight:600;padding:.7rem 0}
+details.more>div{padding:0 0 1rem;font-size:.9rem}
+ul.plain{padding-left:1.1rem;margin:.4rem 0 0} ul.plain li{margin-top:.35rem}
+.first{margin-top:2rem}
+footer{margin-top:2.5rem;color:var(--ink-2);font-size:.84rem}
+footer p{max-width:none}
+.u-pw{--u:var(--pw)} .u-da{--u:var(--da)} .u-ed{--u:var(--ed)} .u-fi{--u:var(--fi)}
+
+@media (max-width:56rem){.deals{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:2rem minmax(0,1fr);}.row .th,.row .sc{grid-column:2}.ctrl{grid-template-columns:1fr}}
+@media (max-width:30rem){h1{font-size:1.45rem}.deals{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Target screen (public sources) for Tether M&amp;A</h1>
+<p class="meta">Jai Wadhwa · Senior Business Analyst, M&amp;A application · data as of 1–2 December 2026</p>
+<span class="lbl">HYPOTHETICAL SCREEN · public news, filings and funding data only · not Tether's pipeline · no claim any company is for sale · not investment advice</span>
+
+<p class="problem">Tether has deployed capital across energy, compute, finance and media. Its stated four units are Power, Data, Edu and Finance. A deal team needs a ranked starting list, not a news feed. These are 15 candidates I'd put in front of the team, scored on fit, size and risk. The scores move when you change the weights, and the list reranks as you go.</p>
+
+<h2>What Tether has done so far, by unit</h2>
+<p class="cap">Recent disclosed deals, as reported. They show what "fit" means in practice.</p>
+<div class="deals">
+  <div class="dcol u-pw"><h3>Power</h3><ul>
+    <li><b>Bitdeer</b> <span>· about 19.7% holder, per Tether's Schedule 13D/A</span> <a href="https://www.sec.gov/Archives/edgar/data/2025889/0001104659-25-116088-index.html">SEC</a></li>
+    <li><b>Adecoagro</b> <span>· about 70% after a 2025 tender offer; energy and Brazil mining pilot</span></li>
+    <li><b>Own mining</b> <span>· Paraguay continues; the Uruguay project was shut in late 2025</span></li></ul></div>
+  <div class="dcol u-da"><h3>Data</h3><ul>
+    <li><b>Northern Data → Rumble</b> <span>· sold into Rumble's all-stock deal, June 2026</span> <a href="https://www.theblock.co/post/378149">The Block</a></li>
+    <li><b>Blackrock Neurotech</b> <span>· $200M for a majority stake, 2024</span> <a href="https://www.theblock.co/post/291414">The Block</a></li>
+    <li><b>Tenstorrent, NEURA Robotics</b> <span>· 2026 round participation</span></li></ul></div>
+  <div class="dcol u-ed"><h3>Edu</h3><ul>
+    <li class="gap">No disclosed acquisitions or stakes found. The unit runs programmes, so this is the gap the screen fills.</li></ul></div>
+  <div class="dcol u-fi"><h3>Finance</h3><ul>
+    <li><b>Anchorage Digital</b> <span>· $100M equity, Feb 2026</span> <a href="https://tether.io/news/tether-announces-100-million-strategic-equity-investment-in-anchorage-digital/">Tether</a></li>
+    <li><b>Gold.com, Elemental Royalty</b> <span>· $150M and $100M; gold exposure</span></li>
+    <li><b>Bit2Me, Orionx, Lemon, Mercado Bitcoin</b> <span>· EU and LatAm exchanges</span> <a href="https://www.theblock.co/post/366000">The Block</a></li></ul></div>
+</div>
+
+<h2>The screen</h2>
+<div class="ctrl">
+  <span class="k">Unit</span><div class="chips" id="chips"></div>
+  <span class="k">Weights</span><div class="w">
+    <label>Fit <input type="range" id="wf" min="0" max="10" value="5"><output id="wfo"></output></label>
+    <label>Size <input type="range" id="ws" min="0" max="10" value="2"><output id="wso"></output></label>
+    <label>Low risk <input type="range" id="wr" min="0" max="10" value="3"><output id="wro"></output></label>
+  </div>
+</div>
+
+<div class="mx">
+  <svg id="mx" viewBox="0 0 760 360" role="img" aria-label="Matrix of fit against risk for the 15 targets, bubble size shows size score"></svg>
+  <div class="legend"><span><i class="sw" style="background:var(--pw)"></i>Power</span><span><i class="sw" style="background:var(--da)"></i>Data</span><span><i class="sw" style="background:var(--ed)"></i>Edu</span><span><i class="sw" style="background:var(--fi)"></i>Finance</span><span>Bubble size = size score · numbers = rank · top-right = best</span></div>
+</div>
+<p class="takeaway" id="takeaway"></p>
+
+<div class="list" id="list"></div>
+
+<div class="first">
+<details class="more" open>
+  <summary>How the scores work</summary>
+  <div><div style="overflow-x:auto"><table class="rub">
+    <thead><tr><th>Score</th><th>1</th><th>3</th><th>5</th></tr></thead>
+    <tbody>
+      <tr><td><b>Fit</b></td><td>Off-strategy for the unit</td><td>Related, but no link to existing Tether assets</td><td>Extends something Tether already owns or runs (sites, gold, USD₮ rails, compute)</td></tr>
+      <tr><td><b>Size</b></td><td>Over $15B, or so small it doesn't matter</td><td>$1.5–5B: only a small minority stake is realistic</td><td>$300M–1.5B: a meaningful stake inside Tether's typical $50–800M ticket</td></tr>
+      <tr><td><b>Risk</b> (higher = worse)</td><td>Clean, profitable, low regulatory exposure</td><td>Some regulatory, FX or execution risk</td><td>Governance, going-concern, sanctions or a blocking defence such as a poison pill</td></tr>
+    </tbody></table></div>
+    <p class="cap">Total = weighted average of fit, size and (6 − risk), scaled to 100. Size is scored from market cap at the 1 Dec 2026 close (stockanalysis.com) for listed names, or the last disclosed round for private ones. Fit and risk are my judgement from the sources linked on each row.</p></div>
+</details>
+<details class="more">
+  <summary>Considered and left out</summary>
+  <div><ul class="plain">
+    <li><b>Nebius</b> (about $30B market cap): too large for more than a token stake.</li>
+    <li><b>Afya</b>: shareholders approved its merger into YDUQS in Nov 2026.</li>
+    <li><b>Elliptic</b> and <b>Securitize</b>: overlap with Crystal Intelligence and Tether's in-house Hadron tokenisation platform.</li>
+    <li><b>Synchron</b>: a second BCI name. Precision makes the case on its own.</li>
+    <li><b>Crehana, Ruangguru</b>: no usable 2026 data.</li>
+    <li>Anything Tether already holds, such as Bitdeer, Rumble, Bit2Me or Orionx.</li>
+  </ul></div>
+</details>
+<details class="more">
+  <summary>Limits</summary>
+  <div><ul class="plain">
+    <li>Public information only. I can't see Tether's existing conversations, conflicts, or what sellers would accept.</li>
+    <li>Market caps are a one-day snapshot. Private valuations are often years old (Bitso 2021, Nym 2021), and the page says so.</li>
+    <li>Next steps a real screen would add: ownership and cap-table checks, sanctions and AML screening, and a valuation range per name.</li>
+  </ul></div>
+</details>
+</div>
+
+<footer>
+  <p>Hypothetical screen from public news, filings and funding data. Not Tether's view or pipeline, not investment advice, and not from Jai's employer.</p>
+  <p>Jai Wadhwa · <a href="mailto:jai.w8a@gmail.com">jai.w8a@gmail.com</a> · <a href="https://www.linkedin.com/in/jai-wadhwa-8a0b631ba">LinkedIn</a></p>
+</footer>
+</main>
+
+<script>
+const UNITS={pw:'Power',da:'Data',ed:'Edu',fi:'Finance'};
+const T=[
+{n:'HIVE Digital Technologies',tk:'NASDAQ: HIVE · Canada',u:'pw',fit:5,size:5,risk:3,
+ th:'Hydro-powered mining in Paraguay, where Tether already mines, plus a growing GPU cloud. A minority stake adds hashrate and AI capacity next to existing Tether sites.',
+ sz:'Market cap $423M (1 Dec 2026). 300 MW in Paraguay after buying Bitfarms’ 200 MW Yguazú site (closed Mar 2025).',rs:'Concentrated in Paraguay’s power policy.',
+ src:[['stockanalysis','https://stockanalysis.com/stocks/hive/'],['The Block','https://www.theblock.co/news/deals/2025-03-18-bitfarms-stronghold-digital-acquisition-sells-paraguay-facility-hive-us-push-346766']]},
+{n:'Phoenix Group',tk:'ADX: PHX · UAE',u:'pw',fit:4,size:5,risk:3,
+ th:'A Gulf-listed miner and hoster pivoting to AI data centres (Lyon, 18 MW). It would give Tether a regional partner for energy-to-compute outside the Americas.',
+ sz:'Market cap AED 3.07B, about $0.84B (1 Dec 2026).',rs:'Lost $271.7M in FY2025. The pivot depends on executing in Lyon.',
+ src:[['stockanalysis','https://stockanalysis.com/quote/adx/PHX/'],['Finance Magnates','https://financemagnates.com/cryptocurrency/phoenix-group-bets-on-lyon-to-anchor-8-billion-ai-push-as-btc-mining-slump-deepens']]},
+{n:'Soluna Holdings',tk:'NASDAQ: SLNH · US',u:'pw',fit:4,size:2,risk:4,
+ th:'Puts compute at wind farms to use power that would otherwise be curtailed. It mirrors Tether’s energy-for-mining model, and the small cap makes a stake cheap.',
+ sz:'Market cap $91.8M (1 Dec 2026). Partnership with Applied Digital announced Oct 2026.',rs:'Micro-cap with a history of dilution.',
+ src:[['stockanalysis','https://stockanalysis.com/stocks/slnh/']]},
+{n:'Cango',tk:'NYSE: CANG · global fleet',u:'pw',fit:3,size:2,risk:5,
+ th:'Cheap hashrate at a distressed price, but governance and balance-sheet questions put it on a watch list, not a buy list.',
+ sz:'Market cap $61.9M (1 Dec 2026).',rs:'Large 2025 loss, BTC sales to cut leverage, a past NYSE price notice and management changes.',
+ src:[['stockanalysis','https://stockanalysis.com/stocks/cang/']]},
+{n:'Prime Intellect',tk:'Private · US',u:'da',fit:5,size:5,risk:3,
+ th:'Distributed AI training and an agent stack. It is the closest outside match to Tether’s on-device and peer-to-peer AI (QVAC) and its compute bets.',
+ sz:'$130M Series A at $1B valuation (8 Jul 2026), led by Radical Ventures with NVIDIA, Intel and Dell. Reports over $100M annualised revenue.',rs:'AI valuation risk; crowded field.',
+ src:[['SiliconANGLE','https://siliconangle.com/2026/07/08/prime-intellect-raises-130m-1b-valuation-ai-training-platform/'],['Intel Capital','https://intelcapital.com/prime-intellect-raises-130m-series-a-to-build-the-open-superintelligence-stack']]},
+{n:'Keel Infrastructure (formerly Bitfarms)',tk:'NASDAQ: KEEL · Canada',u:'da',fit:4,size:5,risk:3,
+ th:'A miner turning its North American power sites into AI and HPC hosting. It offers compute capacity backed by energy assets, the same thesis as Tether’s data business.',
+ sz:'Market cap $1.04B (1 Dec 2026). Sold its Paraguay site (to HIVE) and is winding down mining.',rs:'Execution risk mid-pivot; loss-making.',
+ src:[['stockanalysis','https://stockanalysis.com/stocks/bitf/']]},
+{n:'Precision Neuroscience',tk:'Private · US',u:'da',fit:4,size:5,risk:4,
+ th:'A thin-film brain-computer interface with FDA clearance for 30-day use. It sits next to Blackrock Neurotech, Tether’s biggest frontier-tech bet.',
+ sz:'$250M Series D (24 Sep 2026), co-led by Pershing Square. About $1.03B post-money (reported). $430M raised in total.',rs:'FDA path; possible conflict with Blackrock Neurotech.',
+ src:[['MassDevice','https://www.massdevice.com/precision-neuroscience-raises-250m-in-series-d-for-its-bci/']]},
+{n:'Nym Technologies',tk:'Private · Switzerland',u:'da',fit:4,size:4,risk:3,
+ th:'A privacy mixnet and VPN that fits Tether’s privacy-first, peer-to-peer stack (Holepunch, Keet). A small, cheap stake with a clear product link.',
+ sz:'Last priced round $13M at about $270M valuation, led by a16z (Nov 2021, stale).',rs:'Stale valuation; a token is involved; privacy tech draws regulatory attention.',
+ src:[['The Block','https://www.theblock.co/post/124687/a16z-leads-13-million-funding-round-for-privacy-tech-startup-nym']]},
+{n:'Platzi',tk:'Private · Colombia / LatAm',u:'ed',fit:5,size:4,risk:3,
+ th:'The largest Spanish-language tech and English learning platform. Edu has no deals yet, and this would give it a LatAm learner base where Tether’s finance bets already sit.',
+ sz:'$60–62M Series B led by Prosus (Dec 2021). Valuation not disclosed. Bought Leap’s technology, Jun 2026.',rs:'Valuation not public and data is old, so size is scored from the round; needs diligence.',
+ src:[['TechCrunch','https://techcrunch.com/2021/12/06/platzi-picks-up-62-million-series-b-to-re-skill-latin-american-professionals/'],['Prosus','https://www.prosus.com/news-insights/2021/platzi-raises-60-million-in-series-funding-led-by-prosus']]},
+{n:'Laureate Education',tk:'NASDAQ: LAUR · Mexico, Peru',u:'ed',fit:3,size:3,risk:3,
+ th:'A university operator in Mexico and Peru. A minority stake would put financial-literacy and digital-skills content in front of a large LatAm student base.',
+ sz:'Market cap $4.58B (1 Dec 2026). FY26 guidance kept at Q3 (29 Oct 2026).',rs:'Regulated sector; exposed to the peso and sol.',
+ src:[['stockanalysis','https://stockanalysis.com/stocks/laur/']]},
+{n:'Coursera',tk:'NYSE: COUR · global',u:'ed',fit:3,size:5,risk:4,
+ th:'Global skills credentials at scale after the Udemy merger. It fits on paper, but the new rights plan makes any sizeable stake a negotiation.',
+ sz:'Market cap $968M (1 Dec 2026). Merged with Udemy in May 2026.',rs:'Rights plan (poison pill) adopted Nov 2026; integration costs.',
+ src:[['stockanalysis','https://stockanalysis.com/stocks/cour/']]},
+{n:'Bitso',tk:'Private · Mexico',u:'fi',fit:5,size:3,risk:3,
+ th:'The largest LatAm stablecoin payments network. It extends USD₮ rails beyond Tether’s smaller LatAm stakes (Orionx, Lemon, Mercado Bitcoin).',
+ sz:'Last round $250M at $2.2B (2021, stale). Bitso Business stablecoin payment volume up 81% year on year in H1 2026.',rs:'Mexico’s fintech rules; a large ticket at a stale valuation.',
+ src:[['Crowdfund Insider','https://www.crowdfundinsider.com/2026/06/285824-bitso-reports-stablecoin-usage-volume-up-by-81/']]},
+{n:'Yellow Card',tk:'Private · Africa',u:'fi',fit:5,size:4,risk:3,
+ th:'B2B stablecoin rails across Africa, now expanding into LatAm and Asia-Pacific. It is the African version of Tether’s LatAm payments thesis.',
+ sz:'$40M strategic round (5 Aug 2026) from SC Ventures, Sony and Polychain; more than $120M of equity raised in total.',rs:'Regulation in Nigeria and across Africa; valuation not disclosed.',
+ src:[['ITWeb','https://www.itweb.co.za/article/yellow-card-secures-40-million-in-strategic-equity-funding-to-further-global-expansion/GxwQDq1DP2WMlPVo'],['Fintech Futures','https://www.fintechfutures.com/venture-capital-funding/yellow-card-secures-40m-to-fuel-b2b-stablecoin-infrastructure-in-latam-and-apac']]},
+{n:'Gold Royalty Corp',tk:'NYSE American: GROY · Canada',u:'fi',fit:5,size:5,risk:2,
+ th:'Adds to Tether’s gold position (Elemental Royalty, Gold.com, XAU₮) through royalties rather than mines, so the exposure comes with low operating risk.',
+ sz:'Market cap $634M (1 Dec 2026). Reported record Q3 2026 results.',rs:'Gold-price sensitive; small cap.',
+ src:[['stockanalysis','https://stockanalysis.com/stocks/groy/']]},
+{n:'dLocal',tk:'NASDAQ: DLO · Uruguay',u:'fi',fit:4,size:3,risk:3,
+ th:'Payment processing across emerging markets, and management calls stablecoins a growth opportunity. A stake would put USD₮ settlement into merchant payouts.',
+ sz:'Market cap $3.59B (1 Dec 2026).',rs:'FX and emerging-market regulation; shares fell in Nov 2026 on investment and FX worries.',
+ src:[['stockanalysis','https://stockanalysis.com/stocks/dlo/']]},
+];
+
+let unit='all';
+const W=()=>({f:+document.getElementById('wf').value,s:+document.getElementById('ws').value,r:+document.getElementById('wr').value});
+function score(t,w){const tot=w.f+w.s+w.r||1;return Math.round(((w.f*t.fit+w.s*t.size+w.r*(6-t.risk))/tot)/5*100);}
+function render(){
+  const w=W(); ['f','s','r'].forEach(k=>document.getElementById('w'+k+'o').textContent=w[k]);
+  const ranked=T.map(t=>({...t,score:score(t,w)})).sort((a,b)=>b.score-a.score||b.fit-a.fit);
+  ranked.forEach((t,i)=>t.rank=i+1);
+  document.getElementById('chips').innerHTML=[['all','All 15'],...Object.entries(UNITS).map(([k,v])=>[k,`${v} (${T.filter(t=>t.u===k).length})`])].map(([k,l])=>`<button class="chip" aria-pressed="${unit===k}" data-u="${k}">${l}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{unit=b.dataset.u;render();});
+  const shown=ranked.filter(t=>unit==='all'||t.u===unit);
+  document.getElementById('list').innerHTML=shown.map(t=>`<div class="row u-${t.u}">
+    <div class="rk">${String(t.rank).padStart(2,'0')}</div>
+    <div class="nm"><b>${t.n}</b><span class="tk">${t.tk}</span><br><span class="unit">${UNITS[t.u]}</span></div>
+    <div class="th">${t.th}<span class="sz">${t.sz}</span><span class="rs">Risk: ${t.rs}</span><span class="src">Source: ${t.src.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join(' · ')}</span></div>
+    <div class="sc"><span class="tot">${t.score}<span class="cap"> /100</span></span>
+      ${[['Fit',t.fit,''],['Size',t.size,''],['Risk',t.risk,'risk']].map(([l,v,c])=>`<div class="bar ${c}"><span>${l}</span><span class="t"><i style="width:${v*20}%"></i></span><span class="n">${v}</span></div>`).join('')}</div></div>`).join('');
+  drawMatrix(ranked,shown);
+  const top=ranked.slice(0,3).map(t=>t.n.split(' (')[0]);
+  const byUnit=Object.keys(UNITS).map(k=>ranked.find(t=>t.u===k)).map(t=>`${UNITS[t.u]}: ${t.n.split(' (')[0]}`);
+  document.getElementById('takeaway').innerHTML=`<b>Takeaway:</b> at these weights the top three are ${top.slice(0,2).join(', ')} and ${top[2]}. The best name in each unit is ${byUnit.join(' · ')}. The strongest candidates extend assets Tether already holds (Paraguay power, gold, LatAm USD₮ rails). Edu is the clearest white space.`;
+}
+function drawMatrix(all,shown){
+  const Wd=760,H=360,pl=46,pr=16,pt=16,pb=40,iw=Wd-pl-pr,ih=H-pt-pb;
+  const X=v=>pl+(v-0.5)/5*iw, Y=v=>pt+(v-0.5)/5*ih;   // x=fit (right better), y=risk (top = low risk)
+  let s='';
+  for(let v=1;v<=5;v++){s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${pt}" y2="${H-pb}" stroke="var(--grid)"/><text x="${X(v)}" y="${H-pb+15}" text-anchor="middle">${v}</text>`;
+    s+=`<line x1="${pl}" x2="${Wd-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;}
+  s+=`<rect x="${X(3.5)}" y="${pt}" width="${X(5.5)-X(3.5)}" height="${Y(3.5)-pt}" fill="#1f6f5c" fill-opacity=".06"/><text x="${X(5.45)}" y="${pt+13}" text-anchor="end" style="fill:var(--fi)">high fit, lower risk</text>`;
+  s+=`<text x="${pl+iw/2}" y="${H-6}" text-anchor="middle">Fit →</text><text transform="translate(12 ${pt+ih/2}) rotate(-90)" text-anchor="middle">← lower risk · higher risk →</text>`;
+  // jitter identical points
+  const seen={};
+  const OFF=[[0,0],[-30,0],[30,0],[-15,26],[15,26],[0,-26]];
+  all.forEach(t=>{const key=t.fit+'-'+t.risk;const k=seen[key]=(seen[key]||0)+1;const o=OFF[(k-1)%OFF.length];t.jx=o[0];t.jy=o[1];});
+  const col={pw:'var(--pw)',da:'var(--da)',ed:'var(--ed)',fi:'var(--fi)'};
+  all.forEach(t=>{const on=shown.includes(t), x=X(t.fit)+t.jx, y=Y(t.risk)+t.jy, r=5+t.size*2.2;
+    s+=`<g opacity="${on?1:.18}"><circle cx="${x}" cy="${y}" r="${r}" fill="${col[t.u]}" fill-opacity=".8" stroke="#fff" stroke-width="1.5"><title>${t.n}: fit ${t.fit}, size ${t.size}, risk ${t.risk}, score ${t.score}</title></circle>
+      <text x="${x}" y="${y+3.5}" text-anchor="middle" style="fill:#fff;font-size:9.5px;font-weight:600">${t.rank}</text></g>`;});
+  document.getElementById('mx').innerHTML=s;
+}
+['wf','ws','wr'].forEach(id=>document.getElementById(id).oninput=render);
+render();
+</script>
+</body>
+</html>
